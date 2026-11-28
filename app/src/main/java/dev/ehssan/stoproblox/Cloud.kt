@@ -82,6 +82,21 @@ object St {
 
     fun setPinHash(c: Context, h: String) = p(c).edit().putString("pin", h).apply()
     fun setUnlock(c: Context, until: Long) = p(c).edit().putLong("unlock", until).apply()
-    fun clear(c: Context) = p(c).edit().clear().apply()
+    fun lang(c: Context) = p(c).getString("lang", "") ?: ""
+    fun clear(c: Context) { val l = lang(c); p(c).edit().clear().putString("lang", l).apply() }
     fun prefs(c: Context) = p(c)
+}
+
+object Lang {
+    /** Applies the language chosen inside the app (empty = follow the phone). */
+    fun wrap(c: Context): Context {
+        val code = c.getSharedPreferences("sr", Context.MODE_PRIVATE).getString("lang", "") ?: ""
+        if (code.isEmpty()) return c
+        val loc = java.util.Locale(code)
+        java.util.Locale.setDefault(loc)
+        val cfg = android.content.res.Configuration(c.resources.configuration)
+        cfg.setLocale(loc)
+        cfg.setLayoutDirection(loc)
+        return c.createConfigurationContext(cfg)
+    }
 }

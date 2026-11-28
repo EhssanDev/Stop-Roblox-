@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Stop Roblox</string>
+    <string name="app_name">Rosh-Awa</string>
     <string name="a11y_desc">يكتشف فتح روبلوكس ليتمكن ولي الأمر من منعه أو تحديد وقت اللعب.</string>
     <string name="welcome_sub">تحكّم في وقت لعب روبلوكس على هواتف أطفالك.</string>
     <string name="role_parent">أنا ولي الأمر</string>
@@ -24,7 +24,7 @@
     <string name="add_child">＋  إضافة طفل</string>
     <string name="child_name">اسم الطفل</string>
     <string name="code_title">كود %1$s</string>
-    <string name="code_body">على هاتف طفلك افتح Stop Roblox واختر \"هذا هاتف طفلي\" ثم أدخل هذا الكود. صالح لمدة 30 دقيقة.</string>
+    <string name="code_body">على هاتف طفلك افتح Rosh-Awa واختر \"هذا هاتف طفلي\" ثم أدخل هذا الكود. صالح لمدة 30 دقيقة.</string>
     <string name="add_parent_phone">إضافة هاتف آخر لولي الأمر</string>
     <string name="code_parent_body">على الهاتف الآخر اختر \"أنا ولي الأمر\" ثم \"الانضمام إلى عائلة موجودة\" وأدخل هذا الكود. صالح لمدة 30 دقيقة.</string>
     <string name="mode_blocked">ممنوع</string>
@@ -57,7 +57,7 @@
     <string name="leave_family">مغادرة العائلة على هذا الهاتف</string>
     <string name="leave_confirm">سيتوقف هذا الهاتف عن التحكم بأطفالك.</string>
     <string name="child_join_title">ربط هذا الهاتف</string>
-    <string name="child_join_body">اطلب من ولي الأمر الكود الظاهر في تطبيق Stop Roblox لديه.</string>
+    <string name="child_join_body">اطلب من ولي الأمر الكود الظاهر في تطبيق Rosh-Awa لديه.</string>
     <string name="linked_as">مرتبط باسم %1$s</string>
     <string name="status_blocked">روبلوكس ممنوع</string>
     <string name="status_allowed">روبلوكس مسموح</string>
@@ -65,15 +65,15 @@
     <string name="status_timeup">انتهى الوقت</string>
     <string name="setup_steps">أكمل الإعداد</string>
     <string name="step_a11y">تشغيل الحماية</string>
-    <string name="step_a11y_d">الإعدادات ← تسهيلات الاستخدام ← Stop Roblox ← تشغيل</string>
+    <string name="step_a11y_d">الإعدادات ← تسهيلات الاستخدام ← Rosh-Awa ← تشغيل</string>
     <string name="step_admin">منع الحذف</string>
-    <string name="step_admin_d">اجعل Stop Roblox مسؤول جهاز</string>
+    <string name="step_admin_d">اجعل Rosh-Awa مسؤول جهاز</string>
     <string name="step_battery">العمل في الخلفية</string>
     <string name="step_battery_d">لا تدع توفير البطارية يوقف التطبيق</string>
     <string name="btn_setup">إعداد</string>
     <string name="btn_done">تم</string>
     <string name="restricted_hint">إذا كان المفتاح رمادياً: افتح معلومات التطبيق ← ⋮ ← السماح بالإعدادات المقيدة.</string>
-    <string name="admin_explain">يمنع حذف Stop Roblox بدون ولي الأمر.</string>
+    <string name="admin_explain">يمنع حذف Rosh-Awa بدون ولي الأمر.</string>
     <string name="parent_options">خيارات ولي الأمر</string>
     <string name="pin_prompt">رمز ولي الأمر</string>
     <string name="wrong_pin">الرمز غير صحيح</string>
@@ -102,4 +102,6 @@
     <string name="set_alerts_d">فقط عندما يكون روبلوكس مسموحاً</string>
     <string name="set_battery">إبقاء التنبيهات موثوقة</string>
     <string name="set_battery_d">استثناء التطبيق من توفير البطارية</string>
+    <string name="language">اللغة</string>
+    <string name="lang_system">لغة النظام</string>
 </resources>

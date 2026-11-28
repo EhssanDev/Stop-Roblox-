@@ -16,6 +16,10 @@ import android.view.accessibility.AccessibilityEvent
 import android.widget.Toast
 
 class GuardService : AccessibilityService() {
+    override fun attachBaseContext(b: android.content.Context) {
+        super.attachBaseContext(Lang.wrap(b))
+    }
+
     private val h = Handler(Looper.getMainLooper())
     private var cur = ""
     private var lastKick = 0L

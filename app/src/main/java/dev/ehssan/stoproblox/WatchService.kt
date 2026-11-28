@@ -32,6 +32,10 @@ class WatchService : Service() {
         }
     }
 
+    override fun attachBaseContext(b: android.content.Context) {
+        super.attachBaseContext(Lang.wrap(b))
+    }
+
     private var reg: ListenerRegistration? = null
     private val playing = HashMap<String, Boolean>()
     private val lastAlert = HashMap<String, Long>()

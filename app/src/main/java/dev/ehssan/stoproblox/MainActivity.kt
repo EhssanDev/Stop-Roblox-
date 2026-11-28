@@ -52,6 +52,10 @@ class Kid(
 
 class MainActivity : Activity() {
 
+    override fun attachBaseContext(b: android.content.Context) {
+        super.attachBaseContext(Lang.wrap(b))
+    }
+
     private val bg = Color.rgb(14, 17, 23)
     private val panel = Color.rgb(23, 27, 36)
     private val panel2 = Color.rgb(33, 39, 52)
@@ -276,9 +280,37 @@ class MainActivity : Activity() {
         return c
     }
 
+    private fun pickLanguage() {
+        val names = arrayOf(getString(R.string.lang_system), "English", "العربية", "Deutsch")
+        val codes = arrayOf("", "en", "ar", "de")
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(R.string.language)
+            .setItems(names) { _, w ->
+                St.prefs(this).edit().putString("lang", codes[w]).apply()
+                recreate()
+            }.create().also { track(it) }.show()
+    }
+
+    private fun langButton(): View {
+        val b = label("🌐  " + getString(R.string.language), 13f, sub, "sans-serif-medium")
+        b.background = rounded(panel, 14, 1, hair)
+        b.setPadding(dp(14), dp(8), dp(14), dp(8))
+        b.setOnClickListener { pickLanguage() }
+        val w = LinearLayout(this)
+        w.gravity = Gravity.END
+        w.addView(b)
+        return w
+    }
+
     private fun welcome() {
+        val logo = android.widget.ImageView(this)
+        logo.setImageResource(R.drawable.ic_launcher_foreground)
+        logo.background = rounded(Color.rgb(27, 36, 51), 24)
         show(page {
-            addView(gap(40))
+            addView(langButton(), LinearLayout.LayoutParams(-1, -2))
+            addView(gap(24))
+            addView(logo, LinearLayout.LayoutParams(dp(88), dp(88)))
+            addView(gap(18))
             addView(title(getString(R.string.app_name), getString(R.string.welcome_sub)))
             addView(gap(34))
             addView(card(getString(R.string.role_parent), getString(R.string.role_parent_d)) { parentChoice() }, LinearLayout.LayoutParams(-1, -2))
@@ -713,6 +745,7 @@ class MainActivity : Activity() {
     private fun parentSettings() {
         sheet { box, d ->
             box.addView(label(getString(R.string.parent_settings), 21f, ink, "sans-serif-medium"))
+            box.addView(button("🌐  " + getString(R.string.language), false) { d.dismiss(); pickLanguage() }, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(16) })
             box.addView(switchRow(getString(R.string.set_alerts), getString(R.string.set_alerts_d), WatchService.alertsOn(this)) {
                 WatchService.setAlerts(this, it)
                 WatchService.sync(this)
@@ -763,6 +796,8 @@ class MainActivity : Activity() {
             addView(steps)
             addView(gap(18))
             addView(button(getString(R.string.parent_options), false) { parentOptions() })
+            addView(gap(10))
+            addView(langButton())
         }
         show(body)
         fun refresh() {

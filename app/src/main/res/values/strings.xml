@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Stop Roblox</string>
+    <string name="app_name">Rosh-Awa</string>
     <string name="a11y_desc">Detects when Roblox is opened so a parent can block it or limit play time.</string>
     <string name="welcome_sub">Control Roblox time on your children\'s phones.</string>
     <string name="role_parent">I\'m a parent</string>
@@ -24,7 +24,7 @@
     <string name="add_child">＋  Add child</string>
     <string name="child_name">Child\'s name</string>
     <string name="code_title">Code for %1$s</string>
-    <string name="code_body">On your child\'s phone, open Stop Roblox, choose \"This is my child\'s phone\" and enter this code. It works for 30 minutes.</string>
+    <string name="code_body">On your child\'s phone, open Rosh-Awa, choose \"This is my child\'s phone\" and enter this code. It works for 30 minutes.</string>
     <string name="add_parent_phone">Add another parent phone</string>
     <string name="code_parent_body">On the other parent phone choose \"I\'m a parent\" → \"Join an existing family\" and enter this code. It works for 30 minutes.</string>
     <string name="mode_blocked">Blocked</string>
@@ -57,7 +57,7 @@
     <string name="leave_family">Leave family on this phone</string>
     <string name="leave_confirm">This phone will stop controlling your children.</string>
     <string name="child_join_title">Link this phone</string>
-    <string name="child_join_body">Ask a parent for the code shown in their Stop Roblox app.</string>
+    <string name="child_join_body">Ask a parent for the code shown in their Rosh-Awa app.</string>
     <string name="linked_as">Linked as %1$s</string>
     <string name="status_blocked">Roblox is blocked</string>
     <string name="status_allowed">Roblox is allowed</string>
@@ -65,15 +65,15 @@
     <string name="status_timeup">Time is up</string>
     <string name="setup_steps">Finish setup</string>
     <string name="step_a11y">Turn on protection</string>
-    <string name="step_a11y_d">Settings → Accessibility → Stop Roblox → On</string>
+    <string name="step_a11y_d">Settings → Accessibility → Rosh-Awa → On</string>
     <string name="step_admin">Prevent uninstall</string>
-    <string name="step_admin_d">Make Stop Roblox a device admin</string>
+    <string name="step_admin_d">Make Rosh-Awa a device admin</string>
     <string name="step_battery">Keep running in background</string>
     <string name="step_battery_d">Don\'t let battery saver stop the app</string>
     <string name="btn_setup">Set up</string>
     <string name="btn_done">Done</string>
     <string name="restricted_hint">If the switch is greyed out: open App info → ⋮ → Allow restricted settings.</string>
-    <string name="admin_explain">Prevents Stop Roblox from being uninstalled without a parent.</string>
+    <string name="admin_explain">Prevents Rosh-Awa from being uninstalled without a parent.</string>
     <string name="parent_options">Parent options</string>
     <string name="pin_prompt">Parent PIN</string>
     <string name="wrong_pin">Wrong PIN</string>
@@ -102,4 +102,6 @@
     <string name="set_alerts_d">Only when Roblox is set to Allowed</string>
     <string name="set_battery">Keep alerts reliable</string>
     <string name="set_battery_d">Exclude this app from battery saving</string>
+    <string name="language">Language</string>
+    <string name="lang_system">System default</string>
 </resources>
