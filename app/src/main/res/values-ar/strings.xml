@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Rosh-Awa</string>
-    <string name="a11y_desc">يكتشف فتح روبلوكس ليتمكن ولي الأمر من منعه أو تحديد وقت اللعب.</string>
-    <string name="welcome_sub">تحكّم في وقت لعب روبلوكس على هواتف أطفالك.</string>
+    <string name="a11y_desc">يكتشف فتح روبلوكس أو أي تطبيق آخر يتم اختياره ليتمكن ولي الأمر من منعه أو تحديد وقته.</string>
+    <string name="welcome_sub">تحكّم في روبلوكس وتطبيقات أخرى على هواتف أطفالك.</string>
     <string name="role_parent">أنا ولي الأمر</string>
-    <string name="role_parent_d">تحكّم في روبلوكس من هذا الهاتف</string>
+    <string name="role_parent_d">تحكّم في روبلوكس وتطبيقات أخرى من هذا الهاتف</string>
     <string name="role_child">هذا هاتف طفلي</string>
     <string name="role_child_d">احمِ هذا الهاتف بكود من ولي الأمر</string>
     <string name="not_configured">التطبيق غير مربوط بـ Firebase بعد. راجع ملف README.</string>
@@ -59,8 +59,8 @@
     <string name="child_join_title">ربط هذا الهاتف</string>
     <string name="child_join_body">اطلب من ولي الأمر الكود الظاهر في تطبيق Rosh-Awa لديه.</string>
     <string name="linked_as">مرتبط باسم %1$s</string>
-    <string name="status_blocked">روبلوكس ممنوع</string>
-    <string name="status_allowed">روبلوكس مسموح</string>
+    <string name="status_blocked">روبلوكس والتطبيقات المختارة ممنوعة</string>
+    <string name="status_allowed">روبلوكس والتطبيقات المختارة مسموحة</string>
     <string name="status_timed">متبقي %1$s</string>
     <string name="status_timeup">انتهى الوقت</string>
     <string name="setup_steps">أكمل الإعداد</string>
@@ -79,7 +79,7 @@
     <string name="wrong_pin">الرمز غير صحيح</string>
     <string name="unlock_settings">السماح بالوصول للإعدادات لمدة 5 دقائق</string>
     <string name="unlink">فك ربط هذا الهاتف</string>
-    <string name="toast_blocked">روبلوكس ممنوع الآن</string>
+    <string name="toast_blocked">هذا التطبيق ممنوع الآن</string>
     <string name="toast_timeup">انتهى الوقت</string>
     <string name="toast_left5">بقيت 5 دقائق</string>
     <string name="toast_left1">بقيت دقيقة واحدة</string>
@@ -91,17 +91,25 @@
     <string name="lock_title">رمز ولي الأمر</string>
     <string name="lock_sub">أدخل الرمز للمتابعة</string>
     <string name="lock_wait">محاولات كثيرة. حاول بعد %1$d ثانية</string>
-    <string name="alert_title">%1$s يلعب روبلوكس</string>
-    <string name="alert_text">روبلوكس مسموح الآن. اضغط للتغيير.</string>
-    <string name="alert_more">ما زال يلعب. روبلوكس ما زال مسموحاً.</string>
+    <string name="alert_title">%1$s يستخدم %2$s</string>
+    <string name="alert_text">التطبيقات المتحكَّم بها مسموحة الآن. اضغط للتغيير.</string>
+    <string name="alert_more">ما زال يستخدمه. التطبيقات ما زالت مسموحة.</string>
     <string name="act_block">امنع الآن</string>
     <string name="act_15">15 دقيقة</string>
     <string name="watch_title">التنبيهات مفعّلة</string>
-    <string name="watch_text">ستصلك رسالة عندما يبدأ طفل اللعب</string>
-    <string name="set_alerts">نبّهني عندما يبدأ طفل اللعب</string>
-    <string name="set_alerts_d">فقط عندما يكون روبلوكس مسموحاً</string>
+    <string name="watch_text">ستصلك رسالة عندما يبدأ طفل باستخدام تطبيق مُتحكَّم به</string>
+    <string name="set_alerts">نبّهني عندما يبدأ طفل باستخدام تطبيق</string>
+    <string name="set_alerts_d">فقط عندما تكون التطبيقات مسموحة</string>
     <string name="set_battery">إبقاء التنبيهات موثوقة</string>
     <string name="set_battery_d">استثناء التطبيق من توفير البطارية</string>
     <string name="language">اللغة</string>
     <string name="lang_system">لغة النظام</string>
+    <string name="using_now">يستخدم %1$s الآن</string>
+    <string name="apps_row">التطبيقات المحظورة: %1$d</string>
+    <string name="apps_title">تطبيقات %1$s</string>
+    <string name="apps_note">روبلوكس والتطبيقات التي تختارها تخضع للقاعدة نفسها: ممنوع أو مسموح أو مؤقت.</string>
+    <string name="apps_search">ابحث عن تطبيق</string>
+    <string name="apps_loading">جارٍ تحميل قائمة التطبيقات من هاتف الطفل… إذا بقيت فارغة افتح Rosh-Awa على ذلك الهاتف مرة واحدة.</string>
+    <string name="apps_always">دائماً ضمن التحكم</string>
+    <string name="apps_empty">لا توجد تطبيقات</string>
 </resources>

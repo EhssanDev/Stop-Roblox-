@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Rosh-Awa</string>
-    <string name="a11y_desc">Erkennt, wenn Roblox geöffnet wird, damit Eltern es sperren oder die Spielzeit begrenzen können.</string>
-    <string name="welcome_sub">Steuere die Roblox-Zeit auf den Handys deiner Kinder.</string>
+    <string name="a11y_desc">Erkennt, wenn Roblox oder eine andere gewählte App geöffnet wird, damit Eltern sie sperren oder die Zeit begrenzen können.</string>
+    <string name="welcome_sub">Steuere Roblox und andere Apps auf den Handys deiner Kinder.</string>
     <string name="role_parent">Ich bin Elternteil</string>
-    <string name="role_parent_d">Roblox von diesem Handy aus steuern</string>
+    <string name="role_parent_d">Roblox und andere Apps von diesem Handy aus steuern</string>
     <string name="role_child">Das ist das Handy meines Kindes</string>
     <string name="role_child_d">Dieses Handy mit einem Code der Eltern schützen</string>
     <string name="not_configured">Die App ist noch nicht mit Firebase verbunden. Siehe README.</string>
@@ -59,8 +59,8 @@
     <string name="child_join_title">Dieses Handy verbinden</string>
     <string name="child_join_body">Frage ein Elternteil nach dem Code in dessen Rosh-Awa-App.</string>
     <string name="linked_as">Verbunden als %1$s</string>
-    <string name="status_blocked">Roblox ist gesperrt</string>
-    <string name="status_allowed">Roblox ist erlaubt</string>
+    <string name="status_blocked">Roblox und gewählte Apps sind gesperrt</string>
+    <string name="status_allowed">Roblox und gewählte Apps sind erlaubt</string>
     <string name="status_timed">%1$s übrig</string>
     <string name="status_timeup">Die Zeit ist um</string>
     <string name="setup_steps">Einrichtung abschließen</string>
@@ -79,7 +79,7 @@
     <string name="wrong_pin">Falsche PIN</string>
     <string name="unlock_settings">Einstellungen für 5 Minuten freigeben</string>
     <string name="unlink">Dieses Handy trennen</string>
-    <string name="toast_blocked">Roblox ist gerade gesperrt</string>
+    <string name="toast_blocked">Diese App ist gerade gesperrt</string>
     <string name="toast_timeup">Die Zeit ist um</string>
     <string name="toast_left5">Noch 5 Minuten</string>
     <string name="toast_left1">Noch 1 Minute</string>
@@ -91,17 +91,25 @@
     <string name="lock_title">Eltern-PIN</string>
     <string name="lock_sub">Gib deine PIN ein, um fortzufahren</string>
     <string name="lock_wait">Zu viele Versuche. Erneut in %1$d s versuchen</string>
-    <string name="alert_title">%1$s spielt Roblox</string>
-    <string name="alert_text">Roblox ist erlaubt. Tippen zum Ändern.</string>
-    <string name="alert_more">Spielt weiter. Roblox ist weiterhin erlaubt.</string>
+    <string name="alert_title">%1$s nutzt %2$s</string>
+    <string name="alert_text">Die gesteuerten Apps sind erlaubt. Tippen zum Ändern.</string>
+    <string name="alert_more">Nutzt sie weiter. Die Apps sind weiterhin erlaubt.</string>
     <string name="act_block">Jetzt sperren</string>
     <string name="act_15">15 Min.</string>
     <string name="watch_title">Hinweise sind aktiv</string>
-    <string name="watch_text">Du wirst benachrichtigt, wenn ein Kind zu spielen beginnt</string>
-    <string name="set_alerts">Benachrichtigen, wenn ein Kind zu spielen beginnt</string>
-    <string name="set_alerts_d">Nur wenn Roblox auf Erlaubt steht</string>
+    <string name="watch_text">Du wirst benachrichtigt, wenn ein Kind eine gesteuerte App nutzt</string>
+    <string name="set_alerts">Benachrichtige mich, wenn ein Kind eine App nutzt</string>
+    <string name="set_alerts_d">Nur wenn die Apps auf Erlaubt stehen</string>
     <string name="set_battery">Hinweise zuverlässig halten</string>
     <string name="set_battery_d">App vom Energiesparen ausnehmen</string>
     <string name="language">Sprache</string>
     <string name="lang_system">Systemsprache</string>
+    <string name="using_now">Nutzt gerade %1$s</string>
+    <string name="apps_row">Gesteuerte Apps: %1$d</string>
+    <string name="apps_title">Apps für %1$s</string>
+    <string name="apps_note">Roblox und die angekreuzten Apps folgen derselben Regel: Gesperrt, Erlaubt oder Timer.</string>
+    <string name="apps_search">Apps suchen</string>
+    <string name="apps_loading">Die App-Liste wird vom Handy des Kindes geladen… Bleibt sie leer, öffne Rosh-Awa einmal auf diesem Handy.</string>
+    <string name="apps_always">Immer gesteuert</string>
+    <string name="apps_empty">Keine Apps gefunden</string>
 </resources>

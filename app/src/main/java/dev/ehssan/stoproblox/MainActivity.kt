@@ -38,7 +38,8 @@ import com.google.firebase.firestore.SetOptions
 
 class Kid(
     val id: String, val name: String, val mode: String, val grant: Long, val used: Long, val playing: Boolean,
-    val seen: Long, val a11y: Boolean?, val installed: Boolean?, val todaySec: Long, val todayDate: String
+    val seen: Long, val a11y: Boolean?, val installed: Boolean?, val todaySec: Long, val todayDate: String,
+    val extra: List<String> = emptyList(), val app: String = ""
 ) {
     fun remaining() = (grant - used).coerceAtLeast(0)
 
@@ -475,7 +476,8 @@ class MainActivity : Activity() {
                     Kid(
                         d.id, d.getString("name") ?: "", d.getString("mode") ?: "blocked", d.getLong("grantTotal") ?: 0, d.getLong("usedTotal") ?: 0,
                         d.getBoolean("playingNow") ?: false, d.getTimestamp("lastSeen")?.toDate()?.time ?: 0,
-                        d.getBoolean("a11yOn"), d.getBoolean("robloxInstalled"), d.getLong("todaySec") ?: 0, d.getString("todayDate") ?: ""
+                        d.getBoolean("a11yOn"), d.getBoolean("robloxInstalled"), d.getLong("todaySec") ?: 0, d.getString("todayDate") ?: "",
+                        (d.get("blockedPkgs") as? List<*>)?.mapNotNull { it as? String } ?: emptyList(), d.getString("playingApp") ?: ""
                     )
                 }.sortedBy { it.name.lowercase() }
                 renderKids()
@@ -538,7 +540,7 @@ class MainActivity : Activity() {
                 pill.background = rounded(col, 12)
                 val fresh = k.seen > 0 && System.currentTimeMillis() - k.seen < 120_000
                 val parts = ArrayList<String>()
-                parts.add(if (k.playing && fresh) getString(R.string.playing_now) else getString(R.string.last_seen, ago(k.seen)))
+                parts.add(if (k.playing && fresh) (if (k.app.isNotEmpty()) getString(R.string.using_now, k.app) else getString(R.string.playing_now)) else getString(R.string.last_seen, ago(k.seen)))
                 if (k.todayDate == today) parts.add(getString(R.string.today_play, (k.todaySec / 60).toInt()))
                 info.text = parts.joinToString("  ·  ")
                 info.setTextColor(if (k.playing && fresh) green else sub)
@@ -569,6 +571,13 @@ class MainActivity : Activity() {
             segBtn(getString(R.string.mode_allowed), k.mode == "allowed") { setMode(k, "allowed") }
             segBtn(getString(R.string.mode_timer), k.mode == "timed") { timerSheet(k) }
             c.addView(seg, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(14) })
+
+            val appsRow = label(getString(R.string.apps_row, 1 + k.extra.size) + "  ›", 13.5f, ink, "sans-serif-medium")
+            appsRow.gravity = Gravity.CENTER
+            appsRow.background = rounded(panel2, 12)
+            appsRow.setPadding(0, dp(11), 0, dp(11))
+            appsRow.setOnClickListener { appsSheet(k) }
+            c.addView(appsRow, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(10) })
 
             if (k.mode == "timed") {
                 val row = LinearLayout(this)
@@ -621,6 +630,74 @@ class MainActivity : Activity() {
                 val m = custom.text.toString().toIntOrNull() ?: 0
                 if (m > 0) { setTimer(k, m, false); d.dismiss() }
             }, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(10) })
+        }
+    }
+
+    private fun appsSheet(k: Kid) {
+        val sel = HashSet(k.extra)
+        sheet { box, d ->
+            box.addView(label(getString(R.string.apps_title, k.name), 21f, ink, "sans-serif-medium"))
+            box.addView(label(getString(R.string.apps_note), 13f, sub).also { it.setPadding(0, dp(6), 0, dp(12)) })
+            val q = field(getString(R.string.apps_search))
+            box.addView(q, LinearLayout.LayoutParams(-1, -2))
+            val listBox = LinearLayout(this)
+            listBox.orientation = LinearLayout.VERTICAL
+            box.addView(listBox, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(10) })
+            var all: List<Pair<String, String>>? = null
+
+            fun row(name: String, pkg: String?, fixed: Boolean) {
+                val r = LinearLayout(this)
+                r.gravity = Gravity.CENTER_VERTICAL
+                r.background = rounded(panel2, 14)
+                r.setPadding(dp(14), dp(12), dp(14), dp(12))
+                val tx = LinearLayout(this)
+                tx.orientation = LinearLayout.VERTICAL
+                tx.addView(label(name, 15f, ink, "sans-serif-medium"))
+                tx.addView(label(if (fixed) getString(R.string.apps_always) else pkg ?: "", 11f, sub))
+                r.addView(tx, LinearLayout.LayoutParams(0, -2, 1f))
+                val ck = label("", 16f, Color.WHITE, "sans-serif-medium")
+                ck.gravity = Gravity.CENTER
+                fun paint() {
+                    val on = fixed || (pkg != null && sel.contains(pkg))
+                    ck.text = if (on) "✓" else ""
+                    ck.background = if (on) rounded(if (fixed) hair else accent, 8) else rounded(bg, 8, 1, hair)
+                }
+                paint()
+                r.addView(ck, LinearLayout.LayoutParams(dp(28), dp(28)))
+                if (!fixed && pkg != null) r.setOnClickListener {
+                    if (!sel.add(pkg)) sel.remove(pkg)
+                    paint()
+                    kidDoc(k.id).set(mapOf("blockedPkgs" to sel.toList()), SetOptions.merge())
+                }
+                listBox.addView(r, LinearLayout.LayoutParams(-1, -2).also { it.bottomMargin = dp(8) })
+            }
+
+            fun render() {
+                listBox.removeAllViews()
+                val a = all
+                if (a == null) {
+                    listBox.addView(label(getString(R.string.apps_loading), 13f, sub))
+                    return
+                }
+                val f = q.text.toString().trim().lowercase()
+                row("Roblox", null, true)
+                val shown = a.filter { f.isEmpty() || it.second.lowercase().contains(f) || it.first.lowercase().contains(f) }
+                if (shown.isEmpty()) listBox.addView(label(getString(R.string.apps_empty), 13f, sub))
+                for ((pkg, name) in shown) row(name, pkg, false)
+            }
+            render()
+            kidDoc(k.id).collection("meta").document("apps").get().addOnSuccessListener { s ->
+                val l = (s.get("list") as? List<*>)?.mapNotNull { it as? String }
+                if (l != null) {
+                    all = l.map { val i = it.indexOf('|'); if (i > 0) it.substring(0, i) to it.substring(i + 1) else it to it }
+                    render()
+                }
+            }.addOnFailureListener { toast(getString(R.string.err_net)) }
+            q.addTextChangedListener(object : android.text.TextWatcher {
+                override fun afterTextChanged(e: android.text.Editable?) { render() }
+                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            })
         }
     }
 

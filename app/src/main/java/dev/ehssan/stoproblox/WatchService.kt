@@ -77,8 +77,8 @@ class WatchService : Service() {
                         playing[d.id] = isPlaying
                         if (isPlaying && d.getString("mode") == "allowed") {
                             val last = lastAlert[d.id] ?: 0L
-                            if (was != true && !first) alert(d.id, d.getString("name") ?: "", false)
-                            else if (now - last > 45 * 60_000L && (was == true || first)) alert(d.id, d.getString("name") ?: "", true)
+                            if (was != true && !first) alert(d.id, d.getString("name") ?: "", d.getString("playingApp") ?: "", false)
+                            else if (now - last > 45 * 60_000L && (was == true || first)) alert(d.id, d.getString("name") ?: "", d.getString("playingApp") ?: "", true)
                         }
                     }
                     first = false
@@ -88,7 +88,7 @@ class WatchService : Service() {
         return START_STICKY
     }
 
-    private fun alert(kidId: String, name: String, more: Boolean) {
+    private fun alert(kidId: String, name: String, app: String, more: Boolean) {
         lastAlert[kidId] = System.currentTimeMillis()
         val nid = 1000 + (kidId.hashCode() and 0xFFFF)
         fun act(a: String, code: Int): PendingIntent = PendingIntent.getBroadcast(
@@ -98,7 +98,7 @@ class WatchService : Service() {
         val open = PendingIntent.getActivity(this, nid, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = Notification.Builder(this, CH_ALERT)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle(getString(R.string.alert_title, name))
+            .setContentTitle(getString(R.string.alert_title, name, if (app.isEmpty()) "Roblox" else app))
             .setContentText(getString(if (more) R.string.alert_more else R.string.alert_text))
             .setContentIntent(open)
             .setAutoCancel(true)

@@ -54,7 +54,7 @@ class GuardService : AccessibilityService() {
         val pkg = e.packageName?.toString() ?: return
         if (ignored(pkg)) return
         cur = pkg
-        if (pkg.startsWith("com.roblox") && !Enforcer.allowed()) kick()
+        if (Enforcer.controlled(pkg) && !Enforcer.allowed()) kick()
         else if (guardSettings(pkg)) goHome(getString(R.string.toast_settings))
     }
 
@@ -83,8 +83,8 @@ class GuardService : AccessibilityService() {
         val root = rootInActiveWindow
         val pkg = root?.packageName?.toString()
         if (pkg != null && !ignored(pkg)) cur = pkg
-        val fg = cur.startsWith("com.roblox")
-        Enforcer.tick(this, fg)
+        val fg = Enforcer.controlled(cur)
+        Enforcer.tick(this, fg, cur)
         if (fg && !Enforcer.allowed()) kick()
         if (fg && Enforcer.mode == "timed") {
             val r = Enforcer.remaining()
@@ -148,6 +148,7 @@ class HeartbeatReceiver : BroadcastReceiver() {
         Enforcer.load(c)
         Cloud.auth(c, {
             Enforcer.push(c)
+            Apps.sync(c)
             Handler(Looper.getMainLooper()).postDelayed({ pr.finish() }, 6000)
         }, { pr.finish() })
     }

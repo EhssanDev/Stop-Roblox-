@@ -17,6 +17,8 @@ object Enforcer {
     @Volatile var grant = 0L
     @Volatile var used = 0L
     @Volatile var playing = false
+    @Volatile var playingApp = ""
+    @Volatile var extra: Set<String> = emptySet()
 
     private var kidReg: ListenerRegistration? = null
     private var famReg: ListenerRegistration? = null
@@ -29,6 +31,7 @@ object Enforcer {
     private var wasPlaying = false
     var onUnlinked: (() -> Unit)? = null
 
+    fun controlled(pkg: String) = pkg.startsWith("com.roblox") || extra.contains(pkg)
     fun remaining() = (grant - used).coerceAtLeast(0)
     fun allowed(): Boolean = when (mode) {
         "allowed" -> true
@@ -41,13 +44,14 @@ object Enforcer {
         mode = p.getString("e_mode", "blocked") ?: "blocked"
         grant = p.getLong("e_grant", 0)
         used = p.getLong("e_used", 0)
+        extra = (p.getStringSet("e_extra", emptySet()) ?: emptySet()).toSet()
         today = p.getString("e_today", "") ?: ""
         todaySec = p.getLong("e_todaySec", 0)
     }
 
     private fun save(c: Context) {
         St.prefs(c).edit().putString("e_mode", mode).putLong("e_grant", grant).putLong("e_used", used)
-            .putString("e_today", today).putLong("e_todaySec", todaySec).apply()
+            .putStringSet("e_extra", HashSet(extra)).putString("e_today", today).putLong("e_todaySec", todaySec).apply()
     }
 
     fun start(c: Context) {
@@ -67,6 +71,7 @@ object Enforcer {
                 grant = s.getLong("grantTotal") ?: 0
                 val su = s.getLong("usedTotal") ?: 0
                 if (su > used) used = su
+                extra = (s.get("blockedPkgs") as? List<*>)?.mapNotNull { it as? String }?.toSet() ?: emptySet()
                 save(c)
             } else if (!s.metadata.isFromCache) {
                 // parent removed this child
@@ -82,10 +87,11 @@ object Enforcer {
             if (!h.isNullOrEmpty()) St.setPinHash(c, h)
         }
         push(c)
+        Apps.sync(c)
     }
 
     /** Called once per second by the accessibility service. [fg] = Roblox is on screen. */
-    fun tick(c: Context, fg: Boolean) {
+    fun tick(c: Context, fg: Boolean, pkg: String = "") {
         val now = SystemClock.elapsedRealtime()
         if (lastTick == 0L) lastTick = now
         acc += (now - lastTick).coerceAtMost(3000)
@@ -96,6 +102,9 @@ object Enforcer {
             todaySec = 0
         }
         playing = fg && allowed()
+        val app = if (playing) Apps.label(c, pkg) else ""
+        val appChanged = app != playingApp
+        playingApp = app
         while (acc >= 1000) {
             acc -= 1000
             if (playing) {
@@ -107,7 +116,7 @@ object Enforcer {
             lastSave = now
             save(c)
         }
-        if (playing != wasPlaying) {
+        if (playing != wasPlaying || (playing && appChanged)) {
             wasPlaying = playing
             push(c)
         } else if (playing && now - lastPush > 30_000) {
@@ -138,6 +147,7 @@ object Enforcer {
             val m = hashMapOf<String, Any>(
                 "usedTotal" to used,
                 "playingNow" to playing,
+                "playingApp" to playingApp,
                 "lastSeen" to FieldValue.serverTimestamp(),
                 "a11yOn" to a11yEnabled(c),
                 "adminOn" to adminActive(c),

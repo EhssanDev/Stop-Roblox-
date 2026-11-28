@@ -78,7 +78,8 @@ object St {
     fun setParent(c: Context, fam: String) = p(c).edit().putString("role", "parent").putString("fam", fam).apply()
     fun setChild(c: Context, fam: String, kid: String, name: String, pinHash: String) =
         p(c).edit().putString("role", "child").putString("fam", fam).putString("kid", kid).putString("kidName", name).putString("pin", pinHash)
-            .putString("e_mode", "blocked").putLong("e_grant", 0).putLong("e_used", 0).apply()
+            .putString("e_mode", "blocked").putLong("e_grant", 0).putLong("e_used", 0)
+            .remove("e_extra").remove("apps_hash").remove("apps_ok").remove("apps_ts").apply()
 
     fun setPinHash(c: Context, h: String) = p(c).edit().putString("pin", h).apply()
     fun setUnlock(c: Context, until: Long) = p(c).edit().putLong("unlock", until).apply()

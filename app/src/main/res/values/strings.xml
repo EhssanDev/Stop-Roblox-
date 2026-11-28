@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Rosh-Awa</string>
-    <string name="a11y_desc">Detects when Roblox is opened so a parent can block it or limit play time.</string>
-    <string name="welcome_sub">Control Roblox time on your children\'s phones.</string>
+    <string name="a11y_desc">Detects when Roblox or another chosen app is opened so a parent can block it or limit its time.</string>
+    <string name="welcome_sub">Control Roblox and other apps on your children\'s phones.</string>
     <string name="role_parent">I\'m a parent</string>
-    <string name="role_parent_d">Control Roblox from this phone</string>
+    <string name="role_parent_d">Control Roblox and other apps from this phone</string>
     <string name="role_child">This is my child\'s phone</string>
     <string name="role_child_d">Protect this phone with a code from the parent</string>
     <string name="not_configured">The app is not connected to Firebase yet. See the README.</string>
@@ -59,8 +59,8 @@
     <string name="child_join_title">Link this phone</string>
     <string name="child_join_body">Ask a parent for the code shown in their Rosh-Awa app.</string>
     <string name="linked_as">Linked as %1$s</string>
-    <string name="status_blocked">Roblox is blocked</string>
-    <string name="status_allowed">Roblox is allowed</string>
+    <string name="status_blocked">Roblox and chosen apps are blocked</string>
+    <string name="status_allowed">Roblox and chosen apps are allowed</string>
     <string name="status_timed">%1$s left</string>
     <string name="status_timeup">Time is up</string>
     <string name="setup_steps">Finish setup</string>
@@ -79,7 +79,7 @@
     <string name="wrong_pin">Wrong PIN</string>
     <string name="unlock_settings">Allow settings access for 5 minutes</string>
     <string name="unlink">Unlink this phone</string>
-    <string name="toast_blocked">Roblox is blocked right now</string>
+    <string name="toast_blocked">This app is blocked right now</string>
     <string name="toast_timeup">Time is up</string>
     <string name="toast_left5">5 minutes left</string>
     <string name="toast_left1">1 minute left</string>
@@ -91,17 +91,25 @@
     <string name="lock_title">Parent PIN</string>
     <string name="lock_sub">Enter your PIN to continue</string>
     <string name="lock_wait">Too many attempts. Try again in %1$d s</string>
-    <string name="alert_title">%1$s is playing Roblox</string>
-    <string name="alert_text">Roblox is set to Allowed. Tap to change.</string>
-    <string name="alert_more">Still playing. Roblox is still allowed.</string>
+    <string name="alert_title">%1$s is using %2$s</string>
+    <string name="alert_text">Controlled apps are set to Allowed. Tap to change.</string>
+    <string name="alert_more">Still using it. The apps are still allowed.</string>
     <string name="act_block">Block now</string>
     <string name="act_15">15 min</string>
     <string name="watch_title">Alerts are on</string>
-    <string name="watch_text">You\'ll be told when a child starts playing</string>
-    <string name="set_alerts">Alert me when a child starts playing</string>
-    <string name="set_alerts_d">Only when Roblox is set to Allowed</string>
+    <string name="watch_text">You\'ll be told when a child starts using a controlled app</string>
+    <string name="set_alerts">Alert me when a child starts using an app</string>
+    <string name="set_alerts_d">Only when the apps are set to Allowed</string>
     <string name="set_battery">Keep alerts reliable</string>
     <string name="set_battery_d">Exclude this app from battery saving</string>
     <string name="language">Language</string>
     <string name="lang_system">System default</string>
+    <string name="using_now">Using %1$s now</string>
+    <string name="apps_row">Controlled apps: %1$d</string>
+    <string name="apps_title">Apps for %1$s</string>
+    <string name="apps_note">Roblox and the apps you tick follow the same rule: Blocked, Allowed or Timer.</string>
+    <string name="apps_search">Search apps</string>
+    <string name="apps_loading">Loading the app list from the child\'s phone… If it stays empty, open Rosh-Awa on that phone once.</string>
+    <string name="apps_always">Always controlled</string>
+    <string name="apps_empty">No apps found</string>
 </resources>
