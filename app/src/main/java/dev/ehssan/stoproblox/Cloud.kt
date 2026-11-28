@@ -11,9 +11,9 @@ import java.security.SecureRandom
 
 /** Fill these three values from your Firebase project (Project settings → General). See README. */
 object Cloud {
-    const val API_KEY = "REPLACE_API_KEY"
-    const val APP_ID = "REPLACE_APP_ID"
-    const val PROJECT = "REPLACE_PROJECT_ID"
+    const val API_KEY = "AIzaSyAgs-mV5Cp5er2JCLh2i7A5Lq-auSCpbEw"
+    const val APP_ID = "1:98886170207:android:61380c3aaf47bb5b460dea"
+    const val PROJECT = "stop-roblox"
 
     val configured get() = !API_KEY.startsWith("REPLACE")
 
