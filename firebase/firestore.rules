@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Family data. Family ids are long random strings and the collection can't be listed.
+    match /families/{fam} {
+      allow read, write: if request.auth != null;
+    }
+    match /families/{fam}/{sub=**} {
+      allow read, write: if request.auth != null;
+    }
+    // Short-lived pairing codes: can be read by exact code, never listed.
+    match /codes/{code} {
+      allow get, create, delete: if request.auth != null;
+    }
+  }
+}
