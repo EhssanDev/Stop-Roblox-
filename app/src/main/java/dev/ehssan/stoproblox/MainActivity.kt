@@ -716,10 +716,11 @@ class MainActivity : Activity() {
             val actions = LinearLayout(this)
             actions.orientation = LinearLayout.VERTICAL
             box.addView(actions, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(12) })
-            box.addView(button(getString(R.string.ok), true) {
+            lateinit var okBtn: View
+            okBtn = button(getString(R.string.ok), true) {
                 if (St.pinHash(this).isNotEmpty() && Cloud.hashPin(pin.text.toString()) == St.pinHash(this)) {
                     pin.visibility = View.GONE
-                    (it as View).visibility = View.GONE
+                    okBtn.visibility = View.GONE
                     actions.addView(button(getString(R.string.unlock_settings), false) {
                         St.setUnlock(this, System.currentTimeMillis() + 5 * 60_000L)
                         d.dismiss()
@@ -732,7 +733,8 @@ class MainActivity : Activity() {
                         route()
                     }, LinearLayout.LayoutParams(-1, -2))
                 } else toast(getString(R.string.wrong_pin))
-            }, LinearLayout.LayoutParams(-1, -2))
+            }
+            box.addView(okBtn, LinearLayout.LayoutParams(-1, -2))
         }
     }
 }
