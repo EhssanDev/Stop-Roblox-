@@ -152,5 +152,6 @@ class HeartbeatReceiver : BroadcastReceiver() {
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         HeartbeatReceiver.schedule(c)
+        WatchService.sync(c)
     }
 }

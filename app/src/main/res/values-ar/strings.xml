@@ -88,4 +88,18 @@
     <string name="err_pin">يجب أن يكون الرمز 4 أرقام</string>
     <string name="err_name">أدخل اسماً</string>
     <string name="err_net">لا يوجد اتصال. حاول مرة أخرى.</string>
+    <string name="lock_title">رمز ولي الأمر</string>
+    <string name="lock_sub">أدخل الرمز للمتابعة</string>
+    <string name="lock_wait">محاولات كثيرة. حاول بعد %1$d ثانية</string>
+    <string name="alert_title">%1$s يلعب روبلوكس</string>
+    <string name="alert_text">روبلوكس مسموح الآن. اضغط للتغيير.</string>
+    <string name="alert_more">ما زال يلعب. روبلوكس ما زال مسموحاً.</string>
+    <string name="act_block">امنع الآن</string>
+    <string name="act_15">15 دقيقة</string>
+    <string name="watch_title">التنبيهات مفعّلة</string>
+    <string name="watch_text">ستصلك رسالة عندما يبدأ طفل اللعب</string>
+    <string name="set_alerts">نبّهني عندما يبدأ طفل اللعب</string>
+    <string name="set_alerts_d">فقط عندما يكون روبلوكس مسموحاً</string>
+    <string name="set_battery">إبقاء التنبيهات موثوقة</string>
+    <string name="set_battery_d">استثناء التطبيق من توفير البطارية</string>
 </resources>

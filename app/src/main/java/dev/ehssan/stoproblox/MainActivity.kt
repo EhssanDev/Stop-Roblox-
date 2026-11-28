@@ -71,6 +71,14 @@ class MainActivity : Activity() {
     private val live = ArrayList<() -> Unit>()
     private var childRefresh: (() -> Unit)? = null
     private var screen = ""
+    private var locked = true
+    private var leftAt = 0L
+    private var fails = 0
+    private var lockUntil = 0L
+    private val dialogs = ArrayList<Dialog>()
+
+    private fun track(d: Dialog): Dialog { dialogs.add(d); return d }
+    private fun closeDialogs() { for (d in dialogs) try { d.dismiss() } catch (e: Exception) { }; dialogs.clear() }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_SHORT).show()
@@ -145,7 +153,7 @@ class MainActivity : Activity() {
             w.setGravity(Gravity.BOTTOM)
             w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         }
-        d.show()
+        track(d).show()
         return d
     }
 
@@ -171,6 +179,20 @@ class MainActivity : Activity() {
             }
         })
         route()
+    }
+
+    override fun onStop() {
+        leftAt = System.currentTimeMillis()
+        super.onStop()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (St.role(this) == "parent" && leftAt > 0 && System.currentTimeMillis() - leftAt > 20_000 && !locked) {
+            locked = true
+            closeDialogs()
+            if (screen == "parent") route()
+        }
     }
 
     override fun onResume() {
@@ -213,7 +235,17 @@ class MainActivity : Activity() {
         screen = ""
         when {
             !Cloud.configured -> notConfigured()
-            St.role(this) == "parent" && St.fam(this).isNotEmpty() -> parentHome()
+            St.role(this) == "parent" && St.fam(this).isNotEmpty() -> {
+                if (St.pinHash(this).isEmpty()) {
+                    Cloud.auth(this, {
+                        Cloud.family(this).get().addOnSuccessListener { f ->
+                            St.setPinHash(this, f.getString("pinHash") ?: "")
+                            locked = false
+                            parentHome()
+                        }.addOnFailureListener { parentHome() }
+                    }, { parentHome() })
+                } else if (locked) lockScreen() else parentHome()
+            }
             St.role(this) == "child" && St.kid(this).isNotEmpty() -> childHome()
             else -> welcome()
         }
@@ -281,7 +313,7 @@ class MainActivity : Activity() {
                     val id = Cloud.randomId(20)
                     Cloud.db().collection("families").document(id)
                         .set(mapOf("pinHash" to Cloud.hashPin(v), "created" to Timestamp.now()))
-                        .addOnSuccessListener { St.setParent(this@MainActivity, id); route() }
+                        .addOnSuccessListener { St.setParent(this@MainActivity, id); St.setPinHash(this@MainActivity, Cloud.hashPin(v)); locked = false; route() }
                         .addOnFailureListener { toast(it.message ?: getString(R.string.err_net)) }
                 }, { toast(getString(R.string.err_net)) })
             }, LinearLayout.LayoutParams(-1, -2))
@@ -312,9 +344,14 @@ class MainActivity : Activity() {
             addView(button(getString(R.string.join), true) {
                 val c = code.text.toString().trim().uppercase()
                 lookupCode(c, "parent") { m ->
-                    St.setParent(this@MainActivity, m["fam"].toString())
-                    Cloud.db().collection("codes").document(c).delete()
-                    route()
+                    val fam = m["fam"].toString()
+                    Cloud.db().collection("families").document(fam).get().addOnSuccessListener { f ->
+                        St.setParent(this@MainActivity, fam)
+                        St.setPinHash(this@MainActivity, f.getString("pinHash") ?: "")
+                        Cloud.db().collection("codes").document(c).delete()
+                        locked = false
+                        route()
+                    }.addOnFailureListener { toast(getString(R.string.err_net)) }
                 }
             }, LinearLayout.LayoutParams(-1, -2))
             addView(gap(10))
@@ -378,6 +415,8 @@ class MainActivity : Activity() {
 
     private fun parentHome() {
         screen = "parent"
+        if (android.os.Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 2)
+        WatchService.sync(this)
         val body = page {
             val head = LinearLayout(this@MainActivity)
             head.gravity = Gravity.CENTER_VERTICAL
@@ -572,9 +611,9 @@ class MainActivity : Activity() {
                     AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                         .setMessage(getString(R.string.remove_confirm, k.name))
                         .setPositiveButton(R.string.menu_remove) { _, _ -> kidDoc(k.id).delete() }
-                        .setNegativeButton(R.string.cancel, null).show()
+                        .setNegativeButton(R.string.cancel, null).create().also { track(it) }.show()
                 }
-            }.show()
+            }.create().also { track(it) }.show()
     }
 
     private fun showCode(title: String, body: String, role: String, name: String) {
@@ -608,9 +647,82 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun lockScreen() {
+        screen = "lock"
+        val pin = field(getString(R.string.lock_title), numeric = true, secret = true, max = 4)
+        pin.gravity = Gravity.CENTER
+        pin.textSize = 28f
+        val msg = label("", 13f, red)
+        msg.gravity = Gravity.CENTER
+        show(page {
+            addView(gap(90))
+            addView(label("🔒", 40f).also { it.gravity = Gravity.CENTER })
+            addView(label(getString(R.string.lock_title), 24f, ink, "sans-serif-medium").also { it.gravity = Gravity.CENTER; it.setPadding(0, dp(10), 0, dp(4)) })
+            addView(label(getString(R.string.lock_sub), 14f, sub).also { it.gravity = Gravity.CENTER })
+            addView(gap(26))
+            addView(pin, LinearLayout.LayoutParams(-1, -2))
+            addView(gap(12))
+            addView(msg, LinearLayout.LayoutParams(-1, -2))
+        })
+        pin.addTextChangedListener(object : android.text.TextWatcher {
+            override fun afterTextChanged(e: android.text.Editable?) {
+                val v = e?.toString() ?: return
+                if (v.length < 4) return
+                val now = System.currentTimeMillis()
+                if (now < lockUntil) {
+                    msg.text = getString(R.string.lock_wait, ((lockUntil - now) / 1000 + 1).toInt())
+                    pin.setText("")
+                    return
+                }
+                if (Cloud.hashPin(v) == St.pinHash(this@MainActivity)) {
+                    fails = 0
+                    locked = false
+                    route()
+                } else {
+                    fails++
+                    if (fails >= 5) { lockUntil = now + 60_000L; fails = 0 }
+                    msg.text = getString(R.string.wrong_pin)
+                    pin.setText("")
+                }
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+        })
+        pin.requestFocus()
+    }
+
+    private fun switchRow(t: String, d: String, on: Boolean, ch: (Boolean) -> Unit): View {
+        val row = LinearLayout(this)
+        row.gravity = Gravity.CENTER_VERTICAL
+        row.setPadding(0, dp(12), 0, dp(12))
+        val tx = LinearLayout(this)
+        tx.orientation = LinearLayout.VERTICAL
+        tx.addView(label(t, 15f, ink, "sans-serif-medium"))
+        tx.addView(label(d, 12f, sub).also { it.setPadding(0, dp(2), dp(12), 0) })
+        row.addView(tx, LinearLayout.LayoutParams(0, -2, 1f))
+        val s = android.widget.Switch(this)
+        s.isChecked = on
+        s.thumbTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(Color.WHITE, Color.rgb(170, 175, 190)))
+        s.trackTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(accent, panel2))
+        s.setOnCheckedChangeListener { _, v -> ch(v) }
+        row.addView(s)
+        return row
+    }
+
     private fun parentSettings() {
         sheet { box, d ->
             box.addView(label(getString(R.string.parent_settings), 21f, ink, "sans-serif-medium"))
+            box.addView(switchRow(getString(R.string.set_alerts), getString(R.string.set_alerts_d), WatchService.alertsOn(this)) {
+                WatchService.setAlerts(this, it)
+                WatchService.sync(this)
+            }, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(10) })
+            box.addView(button(getString(R.string.set_battery), false) {
+                try {
+                    startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")))
+                } catch (e: Exception) {
+                }
+            }, LinearLayout.LayoutParams(-1, -2).also { it.bottomMargin = dp(10) })
             box.addView(button(getString(R.string.add_parent_phone), false) {
                 d.dismiss()
                 showCode(getString(R.string.add_parent_phone), getString(R.string.code_parent_body), "parent", "")
@@ -620,7 +732,7 @@ class MainActivity : Activity() {
                 AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                     .setMessage(R.string.leave_confirm)
                     .setPositiveButton(R.string.ok) { _, _ -> St.clear(this); route() }
-                    .setNegativeButton(R.string.cancel, null).show()
+                    .setNegativeButton(R.string.cancel, null).create().also { track(it) }.show()
             }, LinearLayout.LayoutParams(-1, -2).also { it.topMargin = dp(10) })
         }
     }

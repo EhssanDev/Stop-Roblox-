@@ -88,4 +88,18 @@
     <string name="err_pin">PIN must be 4 digits</string>
     <string name="err_name">Enter a name</string>
     <string name="err_net">No connection. Try again.</string>
+    <string name="lock_title">Parent PIN</string>
+    <string name="lock_sub">Enter your PIN to continue</string>
+    <string name="lock_wait">Too many attempts. Try again in %1$d s</string>
+    <string name="alert_title">%1$s is playing Roblox</string>
+    <string name="alert_text">Roblox is set to Allowed. Tap to change.</string>
+    <string name="alert_more">Still playing. Roblox is still allowed.</string>
+    <string name="act_block">Block now</string>
+    <string name="act_15">15 min</string>
+    <string name="watch_title">Alerts are on</string>
+    <string name="watch_text">You\'ll be told when a child starts playing</string>
+    <string name="set_alerts">Alert me when a child starts playing</string>
+    <string name="set_alerts_d">Only when Roblox is set to Allowed</string>
+    <string name="set_battery">Keep alerts reliable</string>
+    <string name="set_battery_d">Exclude this app from battery saving</string>
 </resources>
